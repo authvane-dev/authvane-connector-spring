@@ -11,18 +11,18 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.company.uaa</groupId>
-    <artifactId>uaa-connector-parent</artifactId>
+    <groupId>com.company.brehon</groupId>
+    <artifactId>brehon-connector-parent</artifactId>
     <version>0.1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
-    <name>UAA Connector Parent</name>
+    <name>Brehon Connector Parent</name>
 
     <properties>
         <java.version>21</java.version>
     </properties>
 
     <modules>
-        <module>uaa-connector-spring-boot-starter</module>
+        <module>brehon-connector-spring-boot-starter</module>
         <module>sample-service</module>
     </modules>
 </project>

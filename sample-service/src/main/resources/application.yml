@@ -5,16 +5,16 @@ spring:
   application:
     name: sample-service
 
-uaa:
+brehon:
   connector:
-    base-url: ${UAA_BASE_URL:http://localhost:8080}
-    app-slug: ${UAA_APP_SLUG}
-    client-id: ${UAA_CLIENT_ID}
-    client-secret: ${UAA_CLIENT_SECRET}
+    base-url: ${BREHON_BASE_URL:http://localhost:8080}
+    app-slug: ${BREHON_APP_SLUG}
+    client-id: ${BREHON_CLIENT_ID}
+    client-secret: ${BREHON_CLIENT_SECRET}
     security:
       public-paths:
         - /public/**
 
 logging:
   level:
-    com.company.uaa.connector: DEBUG
+    com.company.brehon.connector: DEBUG
