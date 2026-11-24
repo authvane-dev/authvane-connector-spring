@@ -11,7 +11,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.company.brehon</groupId>
+    <groupId>com.brehon.spring.connector</groupId>
     <artifactId>brehon-connector-parent</artifactId>
     <version>0.1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
@@ -23,6 +23,5 @@
 
     <modules>
         <module>brehon-connector-spring-boot-starter</module>
-        <module>sample-service</module>
     </modules>
 </project>

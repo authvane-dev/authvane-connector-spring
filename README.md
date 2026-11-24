@@ -27,7 +27,7 @@ Add the starter dependency to your service's `pom.xml`:
 
 ```xml
 <dependency>
-    <groupId>com.company.brehon</groupId>
+    <groupId>com.brehon.spring.connector</groupId>
     <artifactId>brehon-connector-spring-boot-starter</artifactId>
     <version>0.1.0-SNAPSHOT</version>
 </dependency>
@@ -248,10 +248,9 @@ The application refuses to start under the following conditions:
 Run the sample invoice service with your Brehon credentials:
 
 ```bash
-cd connector
-./mvnw install
+cd examples/spring-boot-sample-service
 BREHON_APP_SLUG=acme \
 BREHON_CLIENT_ID=<client-id> \
 BREHON_CLIENT_SECRET=<client-secret> \
-./mvnw -pl sample-service spring-boot:run
+mvn spring-boot:run
 ```

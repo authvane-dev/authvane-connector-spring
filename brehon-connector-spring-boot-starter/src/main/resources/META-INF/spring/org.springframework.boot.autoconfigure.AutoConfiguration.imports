@@ -1,1 +1,1 @@
-com.company.brehon.connector.config.BrehonConnectorAutoConfiguration
+com.brehon.spring.connector.config.BrehonConnectorAutoConfiguration
