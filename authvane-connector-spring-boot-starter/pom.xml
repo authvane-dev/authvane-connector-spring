@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>com.authvane.spring.connector</groupId>
+        <groupId>io.github.gunerkaanalkim.authvane</groupId>
         <artifactId>authvane-connector-parent</artifactId>
         <version>0.1.0-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
@@ -14,6 +14,7 @@
     <artifactId>authvane-connector-spring-boot-starter</artifactId>
     <packaging>jar</packaging>
     <name>Authvane Connector Spring Boot Starter</name>
+    <description>Spring Boot starter that validates Authvane access tokens, enforces endpoint permissions and synchronizes the permission catalog with Authvane.</description>
 
     <dependencies>
         <dependency>
