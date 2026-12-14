@@ -37,7 +37,6 @@ implementation("io.github.gunerkaanalkim.authvane:authvane-connector-spring-boot
 To try unreleased changes, build and install the library to your local Maven repository (`~/.m2`):
 
 ```bash
-cd connector
 ./mvnw install
 ```
 
@@ -255,14 +254,16 @@ The application refuses to start under the following conditions:
 
 ## Sample Service
 
-Run the sample invoice service with your Authvane credentials:
+A complete sample invoice service using this starter is available in the [authvane-examples](https://github.com/authvane-dev/authvane-examples) repository under `spring-boot-sample-service`:
 
 ```bash
-cd examples/spring-boot-sample-service
+git clone https://github.com/authvane-dev/authvane-examples.git
+cd authvane-examples/spring-boot-sample-service
+AUTHVANE_BASE_URL=http://localhost:8080 \
 AUTHVANE_APP_SLUG=acme \
 AUTHVANE_CLIENT_ID=<client-id> \
 AUTHVANE_CLIENT_SECRET=<client-secret> \
-mvn spring-boot:run
+./mvnw spring-boot:run
 ```
 
 ---
@@ -272,7 +273,7 @@ mvn spring-boot:run
 This section is for maintainers:
 
 1. The version in the repository POM files always remains the `-SNAPSHOT` version of the upcoming release (e.g. `0.1.0-SNAPSHOT`).
-2. A release is triggered by pushing a Git tag matching `connector-vX.Y.Z`. The `.github/workflows/connector-release.yml` workflow reads the release version directly from this tag.
+2. A release is triggered by pushing a Git tag matching `vX.Y.Z`. The `.github/workflows/release.yml` workflow reads the release version directly from this tag.
 3. Before pushing the tag, update the version number in this README and the documentation site to the release version, and advance the repository's `-SNAPSHOT` version to the next development cycle.
 4. Uploaded artifacts are verified by the Central Portal and published manually after verification.
 

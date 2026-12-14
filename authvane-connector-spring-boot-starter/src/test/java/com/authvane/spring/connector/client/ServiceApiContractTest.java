@@ -3,12 +3,12 @@ package com.authvane.spring.connector.client;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.lang.reflect.RecordComponent;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -21,17 +21,30 @@ import tools.jackson.databind.ObjectMapper;
 
 class ServiceApiContractTest {
 
+    private static final String DEFAULT_CLASSPATH_SPEC = "/contracts/openapi.json";
     private static JsonNode schemasNode;
 
     @BeforeAll
     static void loadOpenApi() throws IOException {
-        Path path = Path.of("../../contracts/openapi.json");
-        assertThat(Files.exists(path))
-                .withFailMessage("OpenAPI spec file does not exist at: %s", path.toAbsolutePath())
-                .isTrue();
-
         ObjectMapper mapper = new ObjectMapper();
-        JsonNode root = mapper.readTree(Files.readAllBytes(path));
+        JsonNode root;
+
+        String externalPath = System.getProperty("authvane.openapi.path");
+        if (externalPath != null && !externalPath.isBlank()) {
+            Path path = Path.of(externalPath);
+            assertThat(Files.exists(path))
+                    .withFailMessage("OpenAPI spec file does not exist at: %s", path.toAbsolutePath())
+                    .isTrue();
+            root = mapper.readTree(Files.readAllBytes(path));
+        } else {
+            try (InputStream stream = ServiceApiContractTest.class.getResourceAsStream(DEFAULT_CLASSPATH_SPEC)) {
+                assertThat(stream)
+                        .withFailMessage("Bundled OpenAPI spec resource not found on classpath: %s", DEFAULT_CLASSPATH_SPEC)
+                        .isNotNull();
+                root = mapper.readTree(stream.readAllBytes());
+            }
+        }
+
         schemasNode = root.path("components").path("schemas");
         assertThat(schemasNode.isMissingNode()).isFalse();
     }
