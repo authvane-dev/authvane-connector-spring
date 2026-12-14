@@ -18,7 +18,7 @@
     <packaging>pom</packaging>
     <name>Authvane Connector Parent</name>
     <description>Parent POM for the Authvane connector libraries.</description>
-    <url>https://github.com/gunerkaanalkim/authvane</url>
+    <url>https://github.com/authvane-dev/authvane-connector-spring</url>
 
     <licenses>
         <license>
@@ -39,9 +39,9 @@
     <scm child.scm.connection.inherit.append.path="false"
          child.scm.developerConnection.inherit.append.path="false"
          child.scm.url.inherit.append.path="false">
-        <connection>scm:git:https://github.com/gunerkaanalkim/authvane.git</connection>
-        <developerConnection>scm:git:ssh://git@github.com/gunerkaanalkim/authvane.git</developerConnection>
-        <url>https://github.com/gunerkaanalkim/authvane</url>
+        <connection>scm:git:https://github.com/authvane-dev/authvane-connector-spring.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/authvane-dev/authvane-connector-spring.git</developerConnection>
+        <url>https://github.com/authvane-dev/authvane-connector-spring</url>
     </scm>
 
     <properties>
