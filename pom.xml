@@ -12,9 +12,9 @@
         <relativePath/>
     </parent>
 
-    <groupId>io.github.gunerkaanalkim.authvane</groupId>
+    <groupId>dev.authvane</groupId>
     <artifactId>authvane-connector-parent</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.2.0-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>Authvane Connector Parent</name>
     <description>Parent POM for the Authvane connector libraries.</description>

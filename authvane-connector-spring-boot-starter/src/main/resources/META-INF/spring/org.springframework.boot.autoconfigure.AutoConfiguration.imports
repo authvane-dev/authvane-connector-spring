@@ -1,1 +1,1 @@
-com.authvane.spring.connector.config.AuthvaneConnectorAutoConfiguration
+dev.authvane.spring.connector.config.AuthvaneConnectorAutoConfiguration

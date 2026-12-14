@@ -20,16 +20,16 @@ The connector is published on Maven Central. Add the starter dependency to your 
 
 ```xml
 <dependency>
-    <groupId>io.github.gunerkaanalkim.authvane</groupId>
+    <groupId>dev.authvane</groupId>
     <artifactId>authvane-connector-spring-boot-starter</artifactId>
-    <version>0.1.0</version>
+    <version>0.2.0</version>
 </dependency>
 ```
 
 For Gradle (Kotlin DSL):
 
 ```kotlin
-implementation("io.github.gunerkaanalkim.authvane:authvane-connector-spring-boot-starter:0.1.0")
+implementation("dev.authvane:authvane-connector-spring-boot-starter:0.2.0")
 ```
 
 ### Building from source
@@ -40,7 +40,7 @@ To try unreleased changes, build and install the library to your local Maven rep
 ./mvnw install
 ```
 
-When building from source, depend on the repository's current snapshot version (e.g. `0.1.0-SNAPSHOT`).
+When building from source, depend on the repository's current snapshot version (e.g. `0.2.0-SNAPSHOT`).
 
 ---
 
@@ -272,7 +272,7 @@ AUTHVANE_CLIENT_SECRET=<client-secret> \
 
 This section is for maintainers:
 
-1. The version in the repository POM files always remains the `-SNAPSHOT` version of the upcoming release (e.g. `0.1.0-SNAPSHOT`).
+1. The version in the repository POM files always remains the `-SNAPSHOT` version of the upcoming release (e.g. `0.2.0-SNAPSHOT`).
 2. A release is triggered by pushing a Git tag matching `vX.Y.Z`. The `.github/workflows/release.yml` workflow reads the release version directly from this tag.
 3. Before pushing the tag, update the version number in this README and the documentation site to the release version, and advance the repository's `-SNAPSHOT` version to the next development cycle.
 4. Uploaded artifacts are verified by the Central Portal and published manually after verification.
