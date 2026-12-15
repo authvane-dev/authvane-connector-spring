@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/authvane-dev/authvane-connector-spring/security/advisories/new
+    about: Report vulnerabilities privately. Do not open a public issue.
+  - name: Authvane server issues
+    url: https://github.com/authvane-dev/authvane/issues
+    about: Problems with the Authvane server or console belong in the server repository.
+  - name: Documentation
+    url: https://docs.authvane.dev/protect-your-services/spring-connector
+    about: Connector setup and usage guide.
