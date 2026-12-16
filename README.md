@@ -268,14 +268,21 @@ AUTHVANE_CLIENT_SECRET=<client-secret> \
 
 ---
 
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for release notes and breaking changes.
+
+---
+
 ## Releasing
 
 This section is for maintainers:
 
 1. The version in the repository POM files always remains the `-SNAPSHOT` version of the upcoming release (e.g. `0.2.0-SNAPSHOT`).
-2. A release is triggered by pushing a Git tag matching `vX.Y.Z`. The `.github/workflows/release.yml` workflow reads the release version directly from this tag.
-3. Before pushing the tag, update the version number in this README and the documentation site to the release version, and advance the repository's `-SNAPSHOT` version to the next development cycle.
-4. Uploaded artifacts are verified by the Central Portal and published manually after verification.
+2. Before opening the `development` → `main` release pull request, update `CHANGELOG.md` on a branch created from `development`: move the entries under `## [Unreleased]` into a new `## [X.Y.Z] - YYYY-MM-DD` section (leaving `## [Unreleased]` empty), update the bottom links so `[Unreleased]` compares `vX.Y.Z...HEAD` and add the `[X.Y.Z]` release tag link, and merge that branch into `development` via pull request.
+3. A release is triggered by pushing a Git tag matching `vX.Y.Z` on `main` after merging the `development` → `main` pull request. The `.github/workflows/release.yml` workflow reads the release version directly from this tag.
+4. Before pushing the tag, update the version number in this README and the documentation site to the release version, and advance the repository's `-SNAPSHOT` version to the next development cycle.
+5. Uploaded artifacts are verified by the Central Portal and published manually after verification.
 
 ---
 
