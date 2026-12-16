@@ -52,9 +52,18 @@ Code, comments, log messages, error messages, commit messages and documentation 
 2. Do all development on a branch created from `development`.
 3. When the work is done, open a pull request (merge request) from that branch into `development`.
 
+## Changelog
+
+1. Every user-facing change adds a line under `## [Unreleased]` in `CHANGELOG.md`, in the matching `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed` or `Security` group.
+2. Breaking changes start with `**Breaking:**`.
+3. Internal-only changes (refactors, tests, CI, agent docs) do not get an entry.
+
 ## Working rules for agents
 
-1. Do not run `git commit`, `git push`, `git tag`, `git stash`, `git reset` or `git checkout`. Leave changes in the working tree for a human to review and commit.
-2. Do not run the release workflow or deploy to Maven Central.
-3. Ask before adding a dependency or changing a public annotation, property or class in a way that breaks existing services.
-4. Before finishing, run `./mvnw -B verify`.
+1. Before starting, update `development` and create a work branch from it: `git switch development`, `git pull`, then `git switch -c <type>/<short-description>`, where `<type>` is `feat`, `fix`, `docs`, `refactor`, `test` or `chore`.
+2. Commit only on that work branch, with Conventional Commits messages (`feat: ...`, `fix: ...`, `docs: ...`).
+3. Push only that work branch, then open a pull request from it into `development`. Never push to `main` or `development`, and never merge a pull request yourself; a human reviews and merges it.
+4. Never run `git tag`, force-push, `git reset --hard`, or otherwise rewrite the history of a pushed branch.
+5. Do not run the release workflow or deploy to Maven Central.
+6. Ask before adding a dependency or changing a public annotation, property or class in a way that breaks existing services.
+7. Before finishing, run `./mvnw -B verify`.
